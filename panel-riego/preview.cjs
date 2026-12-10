@@ -57,8 +57,11 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(4173, '127.0.0.1', () => {
-  console.log('Vista previa local: http://127.0.0.1:4173/');
+const port = Number(process.env.PORT ?? 4173);
+const host = process.env.PORT ? '0.0.0.0' : '127.0.0.1';
+
+server.listen(port, host, () => {
+  console.log(`Panel escuchando en ${host}:${port}`);
   if (!configured) {
     console.log('MQTT pendiente: completa las credenciales de lectura en .env.');
     return;
