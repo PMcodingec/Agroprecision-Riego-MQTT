@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgroPrecisión | Monitoreo de riego</title>
+<link rel="stylesheet" href="panel.css">
+<script type="module" src="panel.js?v=auto-mqtt-2"></script>
+</head>
+<body>
+<header class="site-header"><div class="shell top">
+  <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>AgroPrecisión</a>
+  <nav aria-label="Secciones del panel"><a href="#zones">Sectores</a><a href="#history-title">Historial</a><a href="#tips-title">Consejos</a></nav>
+</div></header>
+<main class="shell">
+<section class="overview" aria-labelledby="title">
+<div class="overview-copy">
+  <h1 id="title">Monitoreo de riego</h1>
+  <p id="connection" role="status">Conectando con el ESP32…</p>
+  <a class="history-link" href="#history-title">Ver historial</a>
+</div>
+<div class="field-visual" aria-hidden="true">
+  <div class="field-grid"></div>
+  <div class="field-tile field-tile-one"><i></i><i></i><i></i></div>
+  <div class="field-tile field-tile-two"><i></i><i></i><i></i></div>
+  <div class="field-node"></div>
+</div>
+<div class="overview-metrics">
+  <div class="air">
+    <span>Humedad del aire</span>
+    <strong id="air">—</strong>
+  </div>
+  <div class="air pump">
+    <span>Bomba</span>
+    <strong id="pump">Sin lectura</strong>
+  </div>
+</div>
+</section>
+<section class="zones" aria-labelledby="zones">
+  <div class="section-top"><h2 id="zones">Sectores de riego</h2><p id="updated">Sin lecturas</p></div>
+  <div id="rows"></div>
+</section>
+<div class="analysis-grid">
+<section class="history" aria-labelledby="history-title">
+  <div class="section-top"><h2 id="history-title">Historial por sector</h2></div>
+  <div class="history-card">
+    <div class="history-controls">
+      <label>Sector <select id="history-sector"><option value="1">Sector 1</option><option value="2">Sector 2</option></select></label>
+      <label>Periodo <select id="history-range"><option value="hour">Última hora</option><option value="day">Últimas 24 horas</option><option value="week">Últimos 7 días</option></select></label>
+    </div>
+    <div class="history-key"><span>Estado del suelo</span><span>Estado de la válvula</span></div>
+    <p id="history-empty">Las lecturas aparecerán cuando el panel reciba datos MQTT.</p>
+    <div class="plot">
+      <canvas id="history-chart" role="img" aria-label="Historial de suelo y válvula" aria-describedby="history-description" hidden></canvas>
+      <div class="history-extent" id="history-extent" hidden><span></span><span></span></div>
+    </div>
+    <p id="history-description"></p>
+    <p id="history-storage" class="history-note"></p>
+  </div>
+</section>
+<section class="history" aria-labelledby="tips-title">
+  <div class="section-top"><h2 id="tips-title">Consejos de riego</h2></div>
+  <div class="tip-grid">
+    <article><h3>Sector 1</h3><p id="tip-1"></p></article>
+    <article><h3>Sector 2</h3><p id="tip-2"></p></article>
+  </div>
+</section>
+</div>
+</main>
+<template id="zone">
+  <article class="zone">
+    <h3></h3>
+    <div class="soil">
+      <span>Humedad del suelo</span>
+      <strong>—</strong>
+      <div class="soil-track" hidden><meter min="0" max="100"></meter></div>
+    </div>
+    <div class="zone-footer"><p class="valve">Válvula sin lectura</p></div>
+  </article>
+</template>
+</body></html>

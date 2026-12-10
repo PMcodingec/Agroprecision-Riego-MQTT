@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+*.local.h
+*.pem
+*.crt
+*.key
+*.p12
+*.pfx
+node_modules/
+.arduino-tools/
+.playwright-cli/
+.openai/
+*.tar
+*.zip

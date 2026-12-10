@@ -1,0 +1,2 @@
+// Guarda una copia como ConfigPortal.local.h y elige una clave propia de 8 a 63 caracteres.
+constexpr char CLAVE_AP[] = "";

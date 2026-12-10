@@ -1,0 +1,11 @@
+#pragma once
+
+// Host del despliegue EMQX, sin mqtts:// ni puerto.
+constexpr char MQTT_HOST[] = "TU_HOST_EMQX";
+constexpr char MQTT_USUARIO[] = "riego-esp32";
+constexpr char MQTT_CLAVE[] = "TU_CLAVE_MQTT";
+constexpr char MQTT_CA[] = R"PEM(
+-----BEGIN CERTIFICATE-----
+PEGA_AQUI_EL_CERTIFICADO_CA_DESCARGADO_DE_EMQX
+-----END CERTIFICATE-----
+)PEM";

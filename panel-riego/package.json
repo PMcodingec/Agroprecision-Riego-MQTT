@@ -1,0 +1,11 @@
+{
+  "dependencies": {
+    "aedes": "0.51.3",
+    "mqtt": "5.17.0",
+    "ws": "8.23.1"
+  },
+  "scripts": {
+    "broker": "node broker.cjs",
+    "preview": "node preview.cjs"
+  }
+}
